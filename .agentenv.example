@@ -1,0 +1,45 @@
+version: "1.0"
+name: my-agent
+description: Example agent configuration
+
+model:
+  provider: anthropic
+  model: claude-3-5-sonnet-20241022
+  temperature: 0.7
+  maxTokens: 4096
+
+tools:
+  - name: web_search
+    enabled: true
+    permissions:
+      read: true
+      network: true
+  - name: file_read
+    enabled: true
+    permissions:
+      read: true
+  - name: file_write
+    enabled: false
+    permissions:
+      write: true
+
+memory:
+  backend: local
+  maxEntries: 1000
+
+safety:
+  contentFilter: true
+  auditLog: true
+  requireApproval:
+    actions:
+      - file_write
+      - shell_exec
+
+rateLimit:
+  requestsPerMinute: 30
+  tokensPerMinute: 50000
+
+secrets:
+  apiKey:
+    env: ANTHROPIC_API_KEY
+    required: true
